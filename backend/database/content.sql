@@ -49,12 +49,14 @@ REPLACE INTO `footer_quick_links` (`page_key`, `label`, `is_visible`, `sort_orde
 -- Dumping data for table `footer_services`
 --
 
+DELETE FROM `footer_services`; -- the starter rows from schema.sql
 REPLACE INTO `footer_services` (`id`, `label`, `is_visible`, `sort_order`) VALUES (43,'Taxation Services',1,1),(44,'GST Services',1,2),(45,'Accounting & Bookkeeping',1,3),(46,'Business Registration',1,4),(47,'Financial Services',1,5),(48,'Tax & Statutory Compliance',1,6);
 
 --
 -- Dumping data for table `social_links`
 --
 
+DELETE FROM `social_links`; -- the starter rows from schema.sql
 REPLACE INTO `social_links` (`id`, `title`, `url`, `sort_order`) VALUES (43,'YouTube','',1),(44,'Instagram','',2),(45,'LinkedIn','',3),(46,'Facebook','',4),(47,'Twitter','',5),(48,'Google Business Profile','',6);
 
 --

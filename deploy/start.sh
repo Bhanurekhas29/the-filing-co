@@ -15,6 +15,8 @@ if [ -z "$(db -N -e "SHOW TABLES LIKE 'site_ready'")" ]; then
     db < database/content.sql
     db -e "CREATE TABLE site_ready (done TINYINT)"
 fi
+# Databases set up before this fix hold the starter rows as well as the real ones.
+db < database/fix-duplicate-footer.sql
 unset MYSQL_PWD
 
 php /var/www/app/deploy/admin.php
