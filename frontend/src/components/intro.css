@@ -1,0 +1,27 @@
+.intro { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; text-align: center; background: var(--color-background); }
+.intro p { margin: 0; }
+.intro-logo { width: 150px; max-height: 150px; object-fit: contain; animation: intro-pop .6s cubic-bezier(.2,1.7,.4,1) both; }
+.intro-name { font-family: var(--font-heading); font-size: clamp(24px, 6vw, 30px); font-weight: 700; text-transform: uppercase; color: var(--color-primary); animation: intro-up .5s .4s both; }
+.intro .intro-name { margin-top: 14px; }
+.intro-slogan { animation: intro-up .5s .55s both; }
+.intro-bar { width: 180px; height: 4px; margin-top: 20px; overflow: hidden; background: var(--color-surface); border-radius: 9px; }
+.intro-bar i { display: block; height: 100%; background: var(--color-accent); animation: intro-fill .9s .5s ease-in-out both; }
+
+.intro-site { position: fixed; inset: 0; z-index: 1001; overflow: hidden; background: var(--color-background); clip-path: circle(0 at 50% 42%); }
+.intro-site.reveal { animation: intro-reveal 1s 1.5s cubic-bezier(.7,0,.25,1) both; }
+
+.intro-ring { position: fixed; top: 42%; left: 50%; z-index: 1002; width: 0; height: 0; translate: -50% -50%; border: 5px solid var(--color-accent); border-radius: 50%; opacity: 0; pointer-events: none; animation: intro-ring 1s 1.5s cubic-bezier(.7,0,.25,1); }
+
+@keyframes intro-pop { from { opacity: 0; transform: scale(.3); } }
+@keyframes intro-up { from { opacity: 0; transform: translateY(16px); } }
+@keyframes intro-fill { from { width: 0; } to { width: 100%; } }
+@keyframes intro-reveal { from { clip-path: circle(0 at 50% 42%); } to { clip-path: circle(110% at 50% 42%); } }
+@keyframes intro-ring { 0% { opacity: 1; width: 0; height: 0; } 85% { opacity: 1; } 100% { opacity: 0; width: calc(hypot(100vw, 100vh) * 1.556); height: calc(hypot(100vw, 100vh) * 1.556); } }
+@keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro * { animation: none !important; }
+  .intro-ring { display: none; }
+  .intro-site { clip-path: none; opacity: 0; }
+  .intro-site.reveal { animation: intro-fade .4s 1s both; }
+}

@@ -1,0 +1,54 @@
+.pricing-hero { position: relative; display: flex; align-items: center; min-height: clamp(440px, 33vw, 600px); background: var(--color-surface); }
+.pricing-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+.pricing-hero .wrap { position: relative; z-index: 1; padding: 48px 0; }
+.pricing-hero-copy { max-width: 660px; }
+.pricing-hero-copy::after { content: ''; display: block; width: 70px; height: 3px; margin-top: 28px; background: var(--color-accent); }
+.pricing-page .tag { display: inline-block; margin: 0 0 20px; padding: 2px 20px; font-size: 14px; font-weight: 700; color: var(--color-primary); background: var(--color-accent); border-radius: 99px; }
+
+.pricing-page .pricing-title { margin-bottom: 56px; text-align: center; }
+.pricing-title.lined { display: flex; align-items: center; justify-content: center; gap: 32px; }
+.pricing-title.lined::before, .pricing-title.lined::after { content: ''; flex: 1; height: 1px; background: var(--color-accent); }
+
+.packages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; align-items: start; }
+.packages > li { position: relative; display: flex; flex-direction: column; align-items: center; align-self: stretch; padding-bottom: 28px; text-align: center; border: 1px solid var(--color-border); border-radius: 28px; transition: transform .25s, box-shadow .25s; }
+.packages > li:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
+.packages > li.recommended { border: 2px solid var(--color-accent); box-shadow: var(--shadow); }
+.packages > li.recommended > h3 { border-radius: 26px 26px 0 0; }
+.pricing-page .badge { position: absolute; top: 0; left: 50%; display: flex; align-items: center; gap: 6px; margin: 0; padding: 4px 20px; font-size: 14px; font-weight: 700; white-space: nowrap; translate: -50% -50%; color: var(--color-primary); background: var(--color-accent); border-radius: 99px; }
+.pricing-page .packages h3 { display: flex; align-self: stretch; align-items: center; justify-content: center; gap: 10px; margin: -1px -1px 0; padding: 22px 16px; font-size: 22px; letter-spacing: .08em; color: var(--color-background); background: var(--color-primary); border-radius: 28px 28px 0 0; }
+.packages > li.recommended > h3 { margin: 0; padding-top: 28px; }
+.pricing-page .price { margin: 28px 0 8px; font-family: var(--font-heading); font-size: clamp(40px, 4vw, 56px); font-weight: 700; line-height: 1.2; color: var(--color-primary); }
+.package-text { max-width: 320px; min-height: 3.6em; margin: 0 16px 24px; font-size: 15px; }
+.includes { display: flex; align-self: stretch; gap: 12px; margin: 0 24px 24px; text-align: left; }
+.includes > span { display: grid; place-items: center; width: 36px; font-size: 13px; letter-spacing: .1em; writing-mode: vertical-rl; rotate: 180deg; color: var(--color-primary); background: color-mix(in srgb, var(--color-accent) 8%, white); border-radius: 99px; }
+.includes ul { flex: 1; min-width: 0; }
+.includes li { display: flex; align-items: center; gap: 12px; padding: 12px 0; font-size: 15px; font-weight: 600; border-bottom: 1px solid var(--color-border); }
+.includes li:last-child { border-bottom: 0; }
+.includes svg { flex: none; color: var(--color-primary); }
+.package-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; margin: auto 16px 0; padding: 4px 32px; font-weight: 700; text-decoration: none; color: var(--color-primary); background: var(--color-accent); border-radius: 99px; }
+.package-btn svg, .specific a { transition: transform .25s, background-color .25s; }
+.package-btn:hover svg { transform: translateX(5px); }
+
+.specific { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
+.specific li { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 24px 14px 18px; text-align: center; border: 1px solid var(--color-border); border-radius: 18px; transition: transform .25s, box-shadow .25s; }
+.specific li:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.specific svg { color: var(--color-primary); }
+.pricing-page .specific h3 { flex: 1; font-size: 17px; }
+.specific a { display: flex; align-self: stretch; align-items: center; justify-content: center; min-height: 44px; font-size: 14px; font-weight: 700; text-decoration: none; color: var(--color-primary); background: var(--color-accent); border-radius: 99px; }
+.specific a:hover { color: var(--color-background); background: var(--color-primary); }
+
+@media (max-width: 1023px) {
+  .packages { grid-template-columns: minmax(0, 460px); justify-content: center; }
+  .specific { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 599px) {
+  .pricing-hero { flex-direction: column; min-height: 0; }
+  .pricing-hero > img { position: static; order: 1; height: 200px; }
+  .pricing-title.lined { gap: 0; }
+  .specific { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .includes { margin-inline: 12px; gap: 8px; }
+}
+
+/* Custom solution banner: italic highlight and a deeper blue tint, as in the design. */
+.pricing-page .wide-banner::after { background: rgb(7 60 94 / .62); }
+.pricing-page .wide-banner em { font-style: italic; }

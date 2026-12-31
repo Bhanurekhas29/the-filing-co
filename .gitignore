@@ -1,0 +1,13 @@
+# Secrets
+backend/.env
+# Admin account seed (holds the password hash); keep it off the public repository
+backend/database/seed.sql
+
+# Installed or built files: restore with "composer install" and "npm install && npm run build"
+backend/vendor/
+frontend/node_modules/
+frontend/dist/
+
+# Local only
+.claude/
+mockups/

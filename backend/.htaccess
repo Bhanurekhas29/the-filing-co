@@ -1,0 +1,10 @@
+Options -Indexes
+
+# Never serve environment files, scripts or internal folders
+<FilesMatch "^\.env|router\.php$">
+    Require all denied
+</FilesMatch>
+RedirectMatch 403 /(database|config|includes|vendor)/
+<FilesMatch "^composer\.(json|lock)$">
+    Require all denied
+</FilesMatch>

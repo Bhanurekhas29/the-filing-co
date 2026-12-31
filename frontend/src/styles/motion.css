@@ -1,0 +1,15 @@
+/* Scroll reveal (see useScrollReveal) and the public website's extra hover effects. */
+[data-sr='wait'] { opacity: 0; }
+@media print { [data-sr='wait'] { opacity: 1; } }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .about-image, .round-image, .why-image, .service-picture, .wide-banner > img, .serve img { transition: scale .5s ease; }
+  .about-image:hover, .round-image:hover, .why-image:hover, .service-picture:hover, .serve:hover img { scale: 1.04; }
+  .wide-banner:hover > img { scale: 1.05; }
+  .about { overflow-x: clip; }
+
+  .purpose > *, .faq details, .enquiry, .hours { transition: translate .25s, box-shadow .25s, border-color .25s; }
+  .purpose > :hover, .enquiry:hover { translate: 0 -4px; box-shadow: var(--shadow); }
+  .faq details:hover { border-color: var(--color-accent); box-shadow: var(--shadow); }
+  .hours:hover { translate: 4px 0; }
+}

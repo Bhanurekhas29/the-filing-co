@@ -1,0 +1,22 @@
+/* The one place for brand colours and fonts. */
+:root {
+  --color-primary: #073c5e;
+  --color-secondary: #7fb74c;
+  --color-accent: #7fb74c;
+  --color-text: #41474d;
+  --color-background: #ffffff;
+
+  /* Supporting shades */
+  --color-surface: #f4f7f9;
+  --color-border: #d8e0e6;
+  --color-danger: #b42318;
+  --color-danger-bg: #fef3f2;
+  --color-star: #f59e0b;
+
+  --font-heading: 'Poppins', system-ui, sans-serif;
+  --font-main: 'Inter', system-ui, sans-serif;
+
+  --container: 1376px;
+  --radius: 10px;
+  --shadow: 0 10px 30px color-mix(in srgb, var(--color-primary) 12%, transparent);
+}

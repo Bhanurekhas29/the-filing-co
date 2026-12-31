@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS seo_settings (
+    page_key VARCHAR(50) NOT NULL,
+    meta_title VARCHAR(70) NOT NULL DEFAULT '',
+    meta_description VARCHAR(200) NOT NULL DEFAULT '',
+    primary_keywords VARCHAR(500) NOT NULL DEFAULT '',
+    secondary_keywords VARCHAR(500) NOT NULL DEFAULT '',
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (page_key)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -1,0 +1,62 @@
+/* Deliberately more colourful than the other admin pages (chosen design: side panel). */
+.dashboard { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; align-items: start; }
+.dash-main, .dash-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.dashboard ul { margin: 0; padding: 0; list-style: none; }
+.dashboard h1, .dashboard .page-intro { margin-bottom: 0; }
+.dash-card { padding: 16px 18px; background: var(--color-background); border-radius: 16px; box-shadow: 0 4px 16px rgb(7 60 94 / .08); }
+.dashboard .dash-card h2, .dashboard .shortcuts h2 { margin: 0 0 10px; padding: 0; font-size: 16px; text-transform: none; letter-spacing: 0; color: var(--color-primary); background: none; border: 0; }
+
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.stat { display: flex; flex-direction: column; height: 100%; box-sizing: border-box; padding: 14px 18px; font-weight: 600; text-decoration: none; border-radius: 14px; transition: translate .2s, box-shadow .2s; }
+.stat:hover { translate: 0 -3px; box-shadow: var(--shadow); }
+.stat b { font-size: 32px; line-height: 1.2; }
+.stat.new { color: #b3193a; background: #ffe3e8; }
+.stat.today { color: #9a5200; background: #ffeed6; }
+.stat.month { color: #1d6b3c; background: #def5e6; }
+.stat.total { color: #0f4f92; background: #dcebff; }
+
+.bars { display: flex; align-items: flex-end; gap: 12px; min-height: 160px; }
+.bars li { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.bars i { width: 100%; min-height: 3px; border-radius: 8px 8px 0 0; background: #1e88e5; }
+.bars li:nth-child(2) i { background: #00a3a3; }
+.bars li:nth-child(3) i { background: #7fb74c; }
+.bars li:nth-child(4) i { background: #f59e0b; }
+.bars li:nth-child(5) i { background: #ef5d7a; }
+.bars li:nth-child(6) i { background: #8e5cd9; }
+
+.recent { display: grid; grid-template-columns: 32px minmax(0, 1.4fr) minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 48px; color: inherit; text-decoration: none; border-bottom: 1px solid var(--color-border); overflow-wrap: anywhere; }
+.recent:hover { background: var(--color-surface); }
+.recent em { display: grid; place-items: center; width: 32px; height: 32px; font-style: normal; font-weight: 700; color: #fff; background: #1769c2; border-radius: 50%; }
+.recent:nth-of-type(even) em { background: #8e5cd9; }
+.new-tag { margin-left: 8px; padding: 0 8px; font-size: 11px; color: #b3193a; background: #ffe3e8; border-radius: 99px; }
+
+.shortcuts { display: grid; gap: 8px; padding: 16px; background: linear-gradient(170deg, #ffd9a8, #ffc2d1 55%, #cdb8ff); border-radius: 18px; }
+.shortcuts img { width: 100%; max-width: 260px; margin: 0 auto; }
+.dashboard .shortcuts h2 { margin: 0; }
+.key { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; font-weight: 600; color: #fff; text-decoration: none; border-radius: 10px; transition: filter .2s; }
+.key:hover { filter: brightness(1.12); }
+.key.blue { background: #1769c2; }
+.key.green { background: #23794a; }
+.key.purple { background: #7646c4; }
+
+.service-row { margin-bottom: 9px; font-size: 14px; }
+.service-row div { display: flex; justify-content: space-between; gap: 8px; }
+.service-row i { display: block; height: 7px; background: #1e88e5; border-radius: 99px; }
+.service-row i.tone-1 { background: #7fb74c; }
+.service-row i.tone-2 { background: #f59e0b; }
+.service-row i.tone-3 { background: #8e5cd9; }
+.service-row i.tone-4 { background: #ef5d7a; }
+
+.own-pages { display: flex; flex-wrap: wrap; gap: 10px; }
+.own-pages a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; font-weight: 600; color: #0f4f92; text-decoration: none; background: #dcebff; border-radius: 99px; }
+
+@media (max-width: 1279px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1099px) { .dashboard { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 599px) {
+  .bars { gap: 6px; }
+  .recent { grid-template-columns: 32px minmax(0, 1fr); gap: 2px 10px; padding: 8px 0; }
+  .recent em { grid-row: span 3; }
+  .recent span { font-size: 13px; }
+  .recent strong .new-tag { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .stat { transition: none; } }
