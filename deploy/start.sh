@@ -6,6 +6,8 @@ cd /var/www/app/backend
 export MYSQL_PWD="$DB_PASS"
 db() { mysql -h "$DB_HOST" -P "${DB_PORT:-4000}" -u "$DB_USER" --ssl --ssl-ca=/etc/ssl/certs/ca-certificates.crt --default-character-set=utf8mb4 "$DB_NAME" "$@"; }
 
+mysql -h "$DB_HOST" -P "${DB_PORT:-4000}" -u "$DB_USER" --ssl --ssl-ca=/etc/ssl/certs/ca-certificates.crt -e "CREATE DATABASE IF NOT EXISTS \`$DB_NAME\` CHARACTER SET utf8mb4"
+
 if [ -z "$(db -N -e "SHOW TABLES LIKE 'site_ready'")" ]; then
     echo "Setting up the database..."
     # --force: a second run after an interrupted one must not stop at columns that already exist.
