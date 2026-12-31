@@ -1,0 +1,8 @@
+.git
+.claude
+mockups
+backend/.env
+backend/vendor
+backend/database/seed.sql
+frontend/node_modules
+frontend/dist

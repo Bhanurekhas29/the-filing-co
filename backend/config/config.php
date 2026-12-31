@@ -14,7 +14,9 @@ function env_values(): array
 
 function env(string $key, string $default = ''): string
 {
-    return env_values()[$key] ?? $default;
+    // .env on a local computer; the host's environment variables when deployed.
+    $hosted = getenv($key);
+    return env_values()[$key] ?? ($hosted !== false ? $hosted : $default);
 }
 
 define('SITE_NAME', 'The Filing Co');

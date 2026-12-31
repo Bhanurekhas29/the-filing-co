@@ -32,3 +32,7 @@ The admin username and password are the ones given in the project brief (`seed.s
 Phone and computer on the same Wi-Fi: add `-- --host` to the frontend command and open the "Network" address it prints.
 
 Note: `backend/database/seed.sql` (the first admin account) is kept out of this repository. Copy it across separately when setting up.
+
+## Hosting (Render + TiDB)
+
+Render builds the `Dockerfile`. Set these environment variables on the service: `DB_HOST`, `DB_PORT` (4000), `DB_NAME`, `DB_USER`, `DB_PASS`, `DB_SSL` (true), `MAIL_KEY`, `ADMIN_PASSWORD` (used once, to create the first admin). The first start fills an empty database from `schema.sql` and `content.sql`.

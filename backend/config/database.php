@@ -11,7 +11,9 @@ function db(): PDO
             env('DB_PORT', '3306'),
             env('DB_NAME')
         );
-        $pdo = new PDO($dsn, env('DB_USER'), env('DB_PASS'), [
+        // Hosted databases (TiDB) accept encrypted connections only.
+        $tls = env('DB_SSL') === 'true' ? [PDO::MYSQL_ATTR_SSL_CA => '/etc/ssl/certs/ca-certificates.crt'] : [];
+        $pdo = new PDO($dsn, env('DB_USER'), env('DB_PASS'), $tls + [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_EMULATE_PREPARES => false,

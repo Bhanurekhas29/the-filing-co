@@ -1,0 +1,19 @@
+#!/bin/bash
+# First start on an empty database: create the tables, load the site content, add the admin.
+set -euo pipefail
+cd /var/www/app/backend
+
+export MYSQL_PWD="$DB_PASS"
+db() { mysql -h "$DB_HOST" -P "${DB_PORT:-4000}" -u "$DB_USER" --ssl --ssl-ca=/etc/ssl/certs/ca-certificates.crt --default-character-set=utf8mb4 "$DB_NAME" "$@"; }
+
+if [ -z "$(db -N -e "SHOW TABLES LIKE 'site_ready'")" ]; then
+    echo "Setting up the database..."
+    # --force: a second run after an interrupted one must not stop at columns that already exist.
+    db --force < database/schema.sql
+    db < database/content.sql
+    db -e "CREATE TABLE site_ready (done TINYINT)"
+fi
+unset MYSQL_PWD
+
+php /var/www/app/deploy/admin.php
+exec apache2-foreground
