@@ -17,6 +17,11 @@ if [ -z "$(db -N -e "SHOW TABLES LIKE 'site_ready'")" ]; then
 fi
 # Databases set up before this fix hold the starter rows as well as the real ones.
 db < database/fix-duplicate-footer.sql
+db < database/fix-enquiry-archive.sql
+
+# Report any column the code expects and the database lacks.
+missing=$(comm -23 <(tr -d '\r' < database/columns.txt | LC_ALL=C sort) <(db -N -e "SELECT CONCAT(table_name,'.',column_name) FROM information_schema.columns WHERE table_schema=DATABASE()" | LC_ALL=C sort))
+echo "Schema check: ${missing:-all columns present}"
 unset MYSQL_PWD
 
 php /var/www/app/deploy/admin.php

@@ -168,7 +168,10 @@ ALTER TABLE email_settings
     DROP COLUMN send_to;
 
 ALTER TABLE enquiries
-    ADD COLUMN archived_at DATETIME NULL,
+    ADD COLUMN archived_at DATETIME NULL;
+
+-- A separate statement: TiDB cannot index a column added in the same one.
+ALTER TABLE enquiries
     ADD INDEX idx_enquiries_archive (archived_at, status);
 
 ALTER TABLE admins
