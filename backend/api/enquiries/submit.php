@@ -36,7 +36,7 @@ if (!preg_match('/^(\+91)?[0-9]{10}$/', str_replace(' ', '', $values['phone'])))
     json_error('Please enter a 10-digit mobile number', 422);
 }
 $options = array_values(array_filter(array_map('trim', explode("\n", $form['options'] ?? ''))));
-if ($values['service'] !== '' && !in_array($values['service'], $options, true)) {
+if ($options && !in_array($values['service'], $options, true)) {
     json_error('Please choose a service from the list', 422);
 }
 

@@ -34,6 +34,16 @@ export default function SiteHeader() {
   // Choosing the current page again closes the menu and goes back to the top.
   const onNavigate = () => { setOpen(false); window.scrollTo(0, 0) }
 
+  // On the Contact page the header button has nowhere to go, so it scrolls to the form.
+  function onButton(e) {
+    const form = document.getElementById('enquiry')
+    if (!form || pathFor(header.button_page) !== pathname) return onNavigate()
+    e.preventDefault()
+    setOpen(false)
+    // Let the phone menu close before measuring where the form is.
+    requestAnimationFrame(() => form.scrollIntoView({ behavior: 'smooth' }))
+  }
+
   return (
     <header className={`site-header${open ? ' is-open' : ''}`}>
       <Link to="/" className="site-brand" onClick={onNavigate}>
@@ -54,7 +64,7 @@ export default function SiteHeader() {
             <NavLink key={item.page_key} to={pathFor(item.page_key)} end onClick={onNavigate}>{item.label}</NavLink>
           ))}
         </nav>
-        {header?.button_visible && <Link className="site-cta" to={pathFor(header.button_page)} onClick={onNavigate}>{header.button_text}</Link>}
+        {header?.button_visible && <Link className="site-cta" to={pathFor(header.button_page)} onClick={onButton}>{header.button_text}</Link>}
       </div>
     </header>
   )

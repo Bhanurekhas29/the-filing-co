@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { Button, Faq, Icon, number, Rich } from '../components/sections'
 import { mediaUrl } from '../config/brand'
-import { enquiryPath } from '../config/pages'
-import { getPage } from '../services/api'
+import { enquiryPath, servicePath } from '../config/pages'
+import { getFooter, getPage } from '../services/api'
+import { CallToAction } from './Home'
 import './home.css'
 import './services.css'
 
@@ -19,7 +20,7 @@ function Hero({ data, first }) {
   }
   return (
     <section className="services-hero">
-      {data.image && <img src={mediaUrl(data.image)} alt="" fetchPriority="high" />}
+      {data.image && <img src={mediaUrl(data.image)} alt={data.image_alt || ''} fetchPriority="high" />}
       <div className="wrap">
         <h1><Rich text={data.heading} /></h1>
         <p><Rich text={data.text} /></p>
@@ -27,6 +28,26 @@ function Hero({ data, first }) {
       </div>
     </section>
   )
+}
+
+function QuickMenu({ data }) {
+  return (
+    <nav className="quick-menu" aria-label="Services on this page">
+      <ul>
+        {data.items.map((item, i) => <li key={i}><Link to={servicePath(item.title)}>{item.title}</Link></li>)}
+      </ul>
+    </nav>
+  )
+}
+
+// The call button dials the footer's phone number.
+function Enquiry({ data }) {
+  const [phone, setPhone] = useState('')
+  useEffect(() => { getFooter().then((res) => setPhone(res.footer.phone)).catch(() => {}) }, [])
+  const call = phone && data.call_label
+    ? <a className="cta cta-link" href={`tel:${phone.replace(/[^0-9+]/g, '')}`}>{data.call_label} {phone}</a>
+    : <></>
+  return <CallToAction data={data} second={call} />
 }
 
 function Service({ id, data, index }) {
@@ -40,7 +61,7 @@ function Service({ id, data, index }) {
               <h2><Rich text={data.heading} /></h2>
               <p>{data.text}</p>
             </div>
-            {data.image && <div className="service-picture"><img src={mediaUrl(data.image)} alt="" loading="lazy" /></div>}
+            {data.image && <div className="service-picture"><img src={mediaUrl(data.image)} alt={data.image_alt || ''} loading="lazy" /></div>}
           </div>
 
           {data.items.length > 0 && (
@@ -78,6 +99,11 @@ function Service({ id, data, index }) {
 export default function Services() {
   const [content, setContent] = useState(null)
   const [error, setError] = useState('')
+  const { hash, key } = useLocation()
+  // A link such as /services#gst lands on that section, once the page has arrived.
+  useEffect(() => {
+    if (content && hash) document.getElementById(hash.slice(1))?.scrollIntoView()
+  }, [content, hash, key])
   useEffect(() => {
     getPage('page_services').then((data) => setContent(data.content)).catch((e) => setError(e.message))
   }, [])
@@ -94,8 +120,10 @@ export default function Services() {
         <clipPath id="curve-image" clipPathUnits="objectBoundingBox"><path d="M.05 0C.17 .42 .45 .91 1 .86V0Z" /></clipPath>
       </svg>
       {content.hero && <Hero data={content.hero} first={shown[0]} />}
+      {content.quickmenu && <QuickMenu data={content.quickmenu} />}
       {shown.map((key, i) => <Service key={key} id={key} data={content[key]} index={i} />)}
       {content.faq && <Faq data={content.faq} />}
+      {content.cta && <Enquiry data={content.cta} />}
     </main>
   )
 }

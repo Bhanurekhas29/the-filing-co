@@ -12,7 +12,7 @@ import './pricing.css'
 function Hero({ data }) {
   return (
     <section className="pricing-hero">
-      {data.image && <img src={mediaUrl(data.image)} alt="" fetchPriority="high" />}
+      {data.image && <img src={mediaUrl(data.image)} alt={data.image_alt || ''} fetchPriority="high" />}
       <div className="wrap">
         <div className="pricing-hero-copy">
           {data.eyebrow && <p className="tag">{data.eyebrow}</p>}
@@ -29,6 +29,7 @@ function Packages({ data }) {
     <section className="section">
       <div className="wrap">
         <h2 className="pricing-title"><Rich text={data.heading} /></h2>
+        {data.text && <p className="pricing-intro">{data.text}</p>}
         <ul className="packages">
           {data.items.map((item, i) => (
             <li className={item.recommended ? 'recommended' : undefined} key={i}>
@@ -58,11 +59,13 @@ function Specific({ data }) {
     <section className="section">
       <div className="wrap">
         <h2 className="pricing-title lined"><Rich text={data.heading} /></h2>
+        {data.text && <p className="pricing-intro">{data.text}</p>}
         <ul className="specific">
           {data.items.map((item, i) => (
             <li className="reveal" key={i}>
               <Icon name={item.icon} size={38} />
               <h3>{item.title}</h3>
+              {item.text && <p>{item.text}</p>}
               {item.button_label && <Link to={enquiryPath(item.button_page, item.title)} aria-label={`${item.button_label}: ${item.title}`}>{item.button_label}</Link>}
             </li>
           ))}

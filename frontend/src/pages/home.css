@@ -194,3 +194,25 @@
 @media (prefers-reduced-motion: reduce) {
   .home * { animation: none !important; transition: none !important; }
 }
+
+/* Popular filing and registration services */
+.popular-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; margin: 0 0 32px; padding: 0; list-style: none; }
+.popular-grid li { display: flex; flex-direction: column; padding: 24px 18px 14px; background: var(--color-background); border: 1px solid var(--color-border); border-radius: 16px; transition: translate .25s, box-shadow .25s, border-color .25s; }
+.popular-grid li:hover { translate: 0 -4px; border-color: var(--color-accent); box-shadow: var(--shadow); }
+.home-page .popular-grid h3 { margin: 0 0 8px; font-size: 16px; color: var(--color-primary); }
+.popular-grid p { flex: 1; margin: 0 0 8px; font-size: 14px; }
+.popular-grid a { display: inline-flex; align-items: center; justify-content: flex-end; min-height: 44px; color: var(--color-accent); }
+
+/* Visit our office */
+.visit { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border: 1px solid var(--color-border); border-radius: 24px; }
+.visit-copy { padding: 40px; }
+.home-page .visit h2 { margin-top: 0; }
+/* The two added sections carry smaller headings than the design's own. */
+.home-page.home-page :is(.popular, .visit) h2 { font-size: clamp(22px, 2vw, 28px); line-height: 1.3; }
+.visit address, .visit-hours { display: flex; gap: 12px; margin: 16px 0; font-style: normal; }
+.visit address svg, .visit-hours svg { flex: none; color: var(--color-accent); }
+.visit iframe { width: 100%; height: 100%; min-height: 340px; border: 0; }
+@media (max-width: 1100px) { .popular-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 899px) { .visit { grid-template-columns: minmax(0, 1fr); } .visit-copy { padding: 28px 20px; } .visit iframe { display: block; height: 300px; min-height: 0; } }
+@media (max-width: 599px) { .popular-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+.home-page.home-page .hero h1 { font-size: clamp(28px, 3vw, 42px); }

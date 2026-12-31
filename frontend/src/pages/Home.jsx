@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ChevronLeft, ChevronRight, Star } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, Clock, MapPin, Star } from 'lucide-react'
 import { Button, Faq, Head, Icon, number, Rich } from '../components/sections'
 import { mediaUrl } from '../config/brand'
-import { pathFor } from '../config/pages'
-import { getPage } from '../services/api'
+import { pathFor, servicePath } from '../config/pages'
+import { getFooter, getPage } from '../services/api'
 import './home.css'
 import './home-figma.css'
 
@@ -14,7 +14,7 @@ function Hero({ data, highlights }) {
       {data && (
         <section className="hero">
           <div className="hero-media">
-            {data.image && <img src={mediaUrl(data.image)} alt="" fetchPriority="high" />}
+            {data.image && <img src={mediaUrl(data.image)} alt={data.image_alt || ''} fetchPriority="high" />}
             {data.side_note && <p className="hero-note"><Rich text={data.side_note} /></p>}
           </div>
           <div className="wrap hero-copy">
@@ -45,7 +45,7 @@ function Hero({ data, highlights }) {
 function About({ data }) {
   return (
     <section className="about">
-      {data.image && <img className="about-image" src={mediaUrl(data.image)} alt="" loading="lazy" />}
+      {data.image && <img className="about-image" src={mediaUrl(data.image)} alt={data.image_alt || ''} loading="lazy" />}
       <div className="about-copy reveal">
         <p className="eyebrow">{data.eyebrow}</p>
         <div className="side-rule">
@@ -68,11 +68,60 @@ function Services({ data }) {
             <li className="reveal" key={i}>
               <div className="service-title"><Icon name={item.icon} size={42} /><h3>{item.title}</h3></div>
               <p>{item.text}</p>
-              {data.link_label && <Link to={pathFor('page_services')}>{data.link_label}<ArrowRight size={18} aria-hidden="true" /><span className="sr-only"> about {item.title}</span></Link>}
+              {data.link_label && <Link to={pathFor('page_services')}>{data.link_label}<ArrowRight size={18} aria-hidden="true" /><span className="sr-only">{item.link_name ? `: ${item.link_name}` : ` about ${item.title}`}</span></Link>}
             </li>
           ))}
         </ul>
         <div className="actions center-actions"><Button label={data.button_label} page={data.button_page} arrow /></div>
+      </div>
+    </section>
+  )
+}
+
+function Popular({ data }) {
+  return (
+    <section className="section popular">
+      <div className="wrap">
+        <Head data={data} />
+        <ul className="popular-grid">
+          {data.items.map((item, i) => (
+            <li className="reveal" key={i}>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              <Link to={servicePath(item.title)} aria-label={`Read about ${item.title}`}><ArrowRight size={20} aria-hidden="true" /></Link>
+            </li>
+          ))}
+        </ul>
+        <div className="actions center-actions"><Button label={data.button_label} page={data.button_page} arrow /></div>
+      </div>
+    </section>
+  )
+}
+
+// The phone number is the footer's. The map is the Google embed saved for the Contact page,
+// or follows the address written here if there is none.
+function Visit({ data }) {
+  const [phone, setPhone] = useState('')
+  useEffect(() => { getFooter().then((res) => setPhone(res.footer.phone)).catch(() => {}) }, [])
+  const [embed, setEmbed] = useState(null)
+  useEffect(() => { getPage('page_contact').then((res) => setEmbed(res.content.map?.map_embed ?? '')).catch(() => setEmbed('')) }, [])
+  const q = encodeURIComponent(data.address)
+  return (
+    <section className="section">
+      <div className="wrap">
+        <div className="visit reveal">
+          <div className="visit-copy">
+            <h2><Rich text={data.heading} /></h2>
+            <p>{data.text}</p>
+            <address><MapPin size={20} aria-hidden="true" />{data.address}</address>
+            {data.hours && <p className="visit-hours"><Clock size={20} aria-hidden="true" />{data.hours}</p>}
+            <div className="actions">
+              {data.directions_label && <a className="cta cta-solid" href={`https://www.google.com/maps/dir/?api=1&destination=${q}`} target="_blank" rel="noopener noreferrer">{data.directions_label}<ArrowRight size={18} aria-hidden="true" /></a>}
+              {data.call_label && phone && <a className="cta cta-outline" href={`tel:${phone.replace(/[^0-9+]/g, '')}`}>{data.call_label}</a>}
+            </div>
+          </div>
+          <iframe title="Map of our office" src={embed === null ? undefined : embed || `https://www.google.com/maps?q=${q}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+        </div>
       </div>
     </section>
   )
@@ -84,7 +133,7 @@ function Why({ data }) {
       <div className="wrap">
         <Head data={data} />
         <div className="why-grid">
-          {data.image && <img className="why-image" src={mediaUrl(data.image)} alt="" loading="lazy" />}
+          {data.image && <img className="why-image" src={mediaUrl(data.image)} alt={data.image_alt || ''} loading="lazy" />}
           {data.items.map((item, i) => (
             <div className={`reason reason-${i + 1} reveal`} key={i}>
               <span className="reason-icon"><Icon name={item.icon} size={36} /></span>
@@ -135,7 +184,7 @@ function Serve({ data }) {
         <div className="serve-grid">
           {data.items.map((item, i) => (
             <article className={`serve serve-${i + 1} reveal`} key={i}>
-              <svg viewBox="0 0 470 260" aria-hidden="true">
+              <svg viewBox="0 0 470 260" {...(item.image_alt ? { role: 'img', 'aria-label': item.image_alt } : { 'aria-hidden': true })}>
                 <clipPath id={`leaf-${i}`}><path d={LEAF} transform={FLIPS[i]} /></clipPath>
                 {item.image && <image href={mediaUrl(item.image)} width="470" height="260" preserveAspectRatio="xMidYMid slice" clipPath={`url(#leaf-${i})`} />}
                 <path d={LEAF} transform={FLIPS[i]} />
@@ -221,7 +270,7 @@ function Stories({ data }) {
   )
 }
 
-function CallToAction({ data }) {
+export function CallToAction({ data, second }) {
   return (
     <section className="section">
       <div className="wrap">
@@ -232,10 +281,10 @@ function CallToAction({ data }) {
             <p>{data.text}</p>
             <div className="actions">
               <Button label={data.primary_label} page={data.primary_page} variant="accent" arrow />
-              <Button label={data.secondary_label} page={data.secondary_page} variant="link" />
+              {second ?? <Button label={data.secondary_label} page={data.secondary_page} variant="link" />}
             </div>
           </div>
-          {data.image && <img src={mediaUrl(data.image)} alt="" loading="lazy" />}
+          {data.image && <img src={mediaUrl(data.image)} alt={data.image_alt || ''} loading="lazy" />}
         </div>
       </div>
     </section>
@@ -252,18 +301,20 @@ export default function Home() {
   if (error) return <main className="center"><p className="error" role="alert">{error}</p></main>
   if (!content) return <main className="center"><p role="status">Loading…</p></main>
 
-  const { hero, highlights, about, services, why, process: steps, serve, stories, cta, faq } = content
+  const { hero, highlights, about, services, why, process: steps, serve, stories, cta, faq, popular, visit } = content
   return (
     <main className="home home-page">
       <Hero data={hero} highlights={highlights} />
       {about && <About data={about} />}
       {services && <Services data={services} />}
+      {popular?.items.length > 0 && <Popular data={popular} />}
       {why && <Why data={why} />}
       {steps?.items.length > 0 && <Process data={steps} />}
       {serve?.items.length > 0 && <Serve data={serve} />}
       {stories?.items.length > 0 && <Stories data={stories} />}
-      {cta && <CallToAction data={cta} />}
       {faq && <Faq data={faq} />}
+      {visit?.address && <Visit data={visit} />}
+      {cta && <CallToAction data={cta} />}
     </main>
   )
 }

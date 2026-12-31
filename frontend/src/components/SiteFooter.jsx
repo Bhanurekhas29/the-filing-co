@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 import { useBrand } from '../config/BrandContext'
-import { pathFor } from '../config/pages'
+import { pathFor, servicePath } from '../config/pages'
 import { getFooter } from '../services/api'
 import SocialIcon from './SocialIcon'
 import './footer.css'
@@ -17,7 +17,7 @@ const Solid = ({ name }) => <svg viewBox="0 0 24 24" width="20" height="20" fill
 
 const toTop = () => window.scrollTo(0, 0)
 
-function mailLink({ email, email_subject: subject, email_body: body }) {
+export function mailLink({ email, email_subject: subject, email_body: body }) {
   const query = [['subject', subject], ['body', body]].filter(([, v]) => v).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')
   return `mailto:${email}${query ? `?${query}` : ''}`
 }
@@ -58,7 +58,7 @@ export default function SiteFooter() {
         <div className="footer-col">
           <Link to="/" className="footer-brand" onClick={toTop}>
             {logo && <img src={logo} alt="" />}
-            <strong>{`${name.replace(/^the /i, '$&\n').replace(' \n', '\n')}`.replace(/\.?$/, '.')}</strong>
+            <strong>{name.replace(/\.$/, '')}</strong>
           </Link>
           {footer.about && <p className="footer-about">{footer.about}</p>}
           {footer.social.length > 0 && <>
@@ -72,7 +72,7 @@ export default function SiteFooter() {
         </div>
 
         {footer.quick_links.length > 0 && <Column heading={footer.links_heading}>{links(footer.quick_links, (row) => pathFor(row.page_key))}</Column>}
-        {footer.services.length > 0 && <Column heading={footer.services_heading}>{links(footer.services, () => pathFor('page_services'))}</Column>}
+        {footer.services.length > 0 && <Column heading={footer.services_heading}>{links(footer.services, (row) => servicePath(row.label))}</Column>}
 
         <Column heading={footer.contact_heading}>
           <ul className="footer-contact">

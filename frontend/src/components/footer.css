@@ -12,7 +12,7 @@
 .footer-brand { display: flex; align-items: center; gap: 12px; }
 .footer-brand img { flex: none; width: 72px; height: 68px; padding: 4px; object-fit: contain; background: var(--color-background); border-radius: 8px; transition: transform .25s; }
 .footer-brand:hover img { transform: scale(1.06); }
-.footer-brand strong { white-space: pre-line; max-width: 150px; font-family: var(--font-heading); font-size: 19px; line-height: 1.35; text-transform: uppercase; }
+.footer-brand strong { white-space: nowrap; font-family: var(--font-heading); font-size: 18px; line-height: 1.35; text-transform: uppercase; }
 .footer-about { margin-top: 18px; padding-top: 20px; background: linear-gradient(var(--color-accent), var(--color-accent)) top left / 64px 3px no-repeat; }
 .site-footer .footer-social { display: flex; flex-wrap: wrap; gap: 12px; }
 .footer-social a { display: grid; place-items: center; width: 44px; height: 44px; background: var(--color-background); border-radius: 50%; transition: transform .25s; }

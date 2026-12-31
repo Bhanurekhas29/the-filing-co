@@ -1,0 +1,17 @@
+-- About Us wording, FAQs, page title and description from the SEO document.
+UPDATE page_content SET content = JSON_SET(content,
+    '$.hero.text', 'The Filing Co is a financial consultancy in Chennai, supporting individuals and businesses with taxation, accounting, financial management and business compliance. We focus on making financial responsibilities simpler through clear guidance and dependable support.',
+    '$.hero.image_alt', 'Modern office with plants and a city view at The Filing Co financial consultancy',
+    '$.overview.text', 'The Filing Co brings together expertise in taxation, accounting and business compliance to support individuals and businesses with their financial responsibilities. Our financial consulting services focus on clear guidance, organised processes and practical financial management support.',
+    '$.overview.image_alt', 'Finance professional reviewing charts and records at an office desk',
+    '$.story.text', 'The Filing Co was founded to make financial and compliance processes easier for individuals and businesses. Our approach centres on clear communication, professional guidance and dependable support for everyday financial responsibilities.',
+    '$.story.items[2].text', 'We continue to strengthen our approach through learning, practical solutions and a commitment to supporting clients with their financial responsibilities.',
+    '$.purpose.eyebrow', 'MISSION & VISION',
+    '$.purpose.text', 'Our purpose guides how we work with individuals and businesses. We focus on building trust, simplifying financial responsibilities and providing dependable support at every stage.',
+    '$.faq.heading', 'About Our *Financial Consultancy*',
+    '$.cta.text', 'From taxation and accounting to GST and business compliance, The Filing Co provides professional guidance to help manage your financial responsibilities with confidence.',
+    '$.cta.image_alt', 'Taxation, GST and compliance files beside a laptop and calculator',
+    '$.faq.items', CAST('[{"question": "What does a financial consultancy do?", "answer": "A financial consultancy helps individuals and businesses manage financial responsibilities through professional guidance. At The Filing Co, our expertise covers taxation, accounting, GST and business compliance support."}, {"question": "How does financial management help a business?", "answer": "Financial management helps businesses organise records, monitor income and expenses, understand their financial position and plan for tax and compliance requirements."}, {"question": "Who do you work with?", "answer": "We support startups, small businesses, companies, individuals and professionals."}, {"question": "Why choose The Filing Co?", "answer": "The Filing Co brings taxation, accounting and business compliance support together, with clear communication and dependable assistance to help manage your financial responsibilities."}, {"question": "Where is your office?", "answer": "Our office is at A P Y Coworkspace, No. 4, 3rd Floor, Mettukuppam Main Road, Maduravoyal, Chennai 600095."}]' AS JSON))
+WHERE page_key = 'page_about';
+INSERT INTO seo_settings (page_key, meta_title, meta_description) VALUES ('page_about', 'About Us | Financial Consultancy in Chennai | The Filing Co', 'About The Filing Co, a Chennai financial consultancy for accounting, taxation, GST and business compliance. Explore expertise, purpose, values and approach.')
+ON DUPLICATE KEY UPDATE meta_title = VALUES(meta_title), meta_description = VALUES(meta_description);

@@ -18,6 +18,12 @@ fi
 # Databases set up before this fix hold the starter rows as well as the real ones.
 db < database/fix-duplicate-footer.sql
 db < database/fix-enquiry-archive.sql
+# SEO wording, new page sections and design icons. Runs once, so later edits in the admin are kept.
+if [ -z "$(db -N -e "SHOW TABLES LIKE 'content_seo_2026'")" ]; then
+    cat database/updates/02*.sql database/updates/03[0-2]*.sql | db
+    db -e "CREATE TABLE content_seo_2026 (done TINYINT)"
+    echo "Page content updated."
+fi
 
 # Report any column the code expects and the database lacks.
 missing=$(comm -23 <(tr -d '\r' < database/columns.txt | LC_ALL=C sort) <(db -N -e "SELECT CONCAT(table_name,'.',column_name) FROM information_schema.columns WHERE table_schema=DATABASE()" | LC_ALL=C sort))

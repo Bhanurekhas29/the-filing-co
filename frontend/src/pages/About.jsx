@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
+import { ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import Banner from '../components/Banner'
 import { Button, Faq, Head, Icon, number, Rich } from '../components/sections'
 import { mediaUrl } from '../config/brand'
+import { servicePath } from '../config/pages'
 import { getPage } from '../services/api'
 import './home.css'
 import './about.css'
@@ -16,7 +19,7 @@ function Hero({ data, hasStory }) {
   }
   return (
     <section className="about-hero">
-      {data.image && <img src={mediaUrl(data.image)} alt="" fetchPriority="high" />}
+      {data.image && <img src={mediaUrl(data.image)} alt={data.image_alt || ''} fetchPriority="high" />}
       <div className="wrap">
         <div className="about-hero-copy">
           {data.eyebrow && <p className="pill">{data.eyebrow}</p>}
@@ -39,7 +42,7 @@ function Overview({ data }) {
             <h2><Rich text={data.heading} /></h2>
             <p>{data.text}</p>
           </div>
-          {data.image && <div className="round-image reveal"><img src={mediaUrl(data.image)} alt="" loading="lazy" /></div>}
+          {data.image && <div className="round-image reveal"><img src={mediaUrl(data.image)} alt={data.image_alt || ''} loading="lazy" /></div>}
         </div>
         {data.items.length > 0 && (
           <ul className="pillars reveal">
@@ -52,6 +55,27 @@ function Overview({ data }) {
             ))}
           </ul>
         )}
+      </div>
+    </section>
+  )
+}
+
+// Each card opens the part of Our Services that its title names.
+function Expertise({ data }) {
+  return (
+    <section className="section expertise">
+      <div className="wrap">
+        <Head data={data} />
+        <ul className="expertise-grid">
+          {data.items.map((item, i) => (
+            <li className="reveal" key={i}>
+              <Icon name={item.icon} size={40} />
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              {item.link_label && <Link to={servicePath(item.title)}>{item.link_label}<ArrowRight size={18} aria-hidden="true" /></Link>}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
@@ -128,16 +152,17 @@ export default function About() {
   if (error) return <main className="center"><p className="error" role="alert">{error}</p></main>
   if (!content) return <main className="center"><p role="status">Loading…</p></main>
 
-  const { hero, overview, story, purpose, values, cta, faq } = content
+  const { hero, overview, expertise, story, purpose, values, cta, faq } = content
   return (
     <main className="home about-page">
       {hero && <Hero data={hero} hasStory={!!story} />}
       {overview && <Overview data={overview} />}
+      {expertise && <Expertise data={expertise} />}
       {story && <Story data={story} />}
       {purpose && <Purpose data={purpose} />}
       {values && <Values data={values} />}
-      {cta && <Banner data={cta} solidPill />}
       {faq && <Faq data={faq} />}
+      {cta && <Banner data={cta} solidPill />}
     </main>
   )
 }

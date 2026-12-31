@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Check, Clock, Mail, MapPin, Phone } from 'lucide-react'
+import Banner from '../components/Banner'
 import { Faq, Rich } from '../components/sections'
+import { mailLink } from '../components/SiteFooter'
 import { mediaUrl } from '../config/brand'
 import { getFooter, getPage, sendEnquiry } from '../services/api'
 import './home.css'
 import './pricing.css'
 import './contact.css'
+import '../components/banner.css'
 
 const EMPTY = { name: '', email: '', phone: '', service: '', subject: '', message: '', website: '' }
 
@@ -17,15 +20,19 @@ function match(options, wanted) {
   return options.find((o) => o.toLowerCase() === q) ?? options.find((o) => o.toLowerCase().includes(q)) ?? ''
 }
 
-function Hero({ data }) {
+function Hero({ data, phone }) {
   return (
     <section className="pricing-hero">
-      {data.image && <img src={mediaUrl(data.image)} alt="" fetchPriority="high" />}
+      {data.image && <img src={mediaUrl(data.image)} alt={data.image_alt || ''} fetchPriority="high" />}
       <div className="wrap">
         <div className="pricing-hero-copy">
           {data.eyebrow && <p className="tag">{data.eyebrow}</p>}
           <h1><Rich text={data.heading} /></h1>
           <p>{data.text}</p>
+          <div className="actions">
+            {phone && data.call_label && <a className="cta cta-accent" href={`tel:${phone.replace(/[^0-9+]/g, '')}`}>{data.call_label}</a>}
+            {data.form_label && <button type="button" className="cta cta-outline" onClick={() => document.getElementById('enquiry')?.scrollIntoView({ behavior: 'smooth' })}>{data.form_label}</button>}
+          </div>
         </div>
       </div>
     </section>
@@ -36,18 +43,19 @@ function Details({ data, footer }) {
   const rows = footer ? [
     [Phone, data.phone_label, footer.phone, `tel:${footer.phone?.replace(/[^0-9+]/g, '')}`],
     [Mail, data.email_label, footer.email, `mailto:${footer.email}`],
-    [MapPin, data.address_label, footer.address],
+    [MapPin, data.address_label, footer.address, `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(footer.address ?? '')}`],
   ].filter((row) => row[2]) : []
   return (
     <div className="contact-details">
       <h2><Rich text={data.heading} /></h2>
+      {data.text && <p>{data.text}</p>}
       <ul>
         {rows.map(([Icon, label, value, href]) => (
           <li key={label}>
             <span><Icon size={22} aria-hidden="true" /></span>
             <div>
               <h3>{label}</h3>
-              {href ? <a href={href}>{value}</a> : <address>{value}</address>}
+              {href ? <a href={href} {...(href.startsWith('https') && { target: '_blank', rel: 'noopener noreferrer' })}>{value}</a> : <address>{value}</address>}
             </div>
           </li>
         ))}
@@ -84,10 +92,11 @@ function EnquiryForm({ data }) {
   async function submit(event) {
     event.preventDefault()
     const found = {}
-    if (!form.name.trim()) found.name = 'Please enter your name'
-    if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(form.email.trim())) found.email = 'Please enter an email like name@domain.com'
-    if (!/^(\+91)?\d{10}$/.test(form.phone.replace(/ /g, ''))) found.phone = 'Please enter a 10-digit mobile number (+91 is optional)'
-    if (!form.message.trim()) found.message = 'Please enter your message'
+    if (!form.name.trim()) found.name = 'Please enter your name.'
+    if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(form.email.trim())) found.email = 'Please enter a valid email address.'
+    if (!/^(\+91)?\d{10}$/.test(form.phone.replace(/ /g, ''))) found.phone = 'Please enter a valid phone number.'
+    if (options.length && !form.service) found.service = 'Please choose a service.'
+    if (!form.message.trim()) found.message = 'Please add a short message.'
     setErrors(found)
     const first = Object.keys(found)[0]
     if (first) return document.getElementById(`enquiry-${first}`)?.focus()
@@ -101,7 +110,8 @@ function EnquiryForm({ data }) {
       // The thank-you message goes away by itself.
       timer.current = setTimeout(() => thanks.current?.close(), 5000)
     } catch (e) {
-      setStatus(e.message)
+      // The spam limit says to wait, so that message is kept.
+      setStatus(e.message.startsWith('Too many') ? e.message : data.failure_message || e.message)
     }
     setBusy(false)
   }
@@ -122,16 +132,20 @@ function EnquiryForm({ data }) {
   }
 
   return (
-    <form className="enquiry" onSubmit={submit} noValidate>
+    <form className="enquiry" id="enquiry" onSubmit={submit} noValidate>
       <h2><Mail size={26} aria-hidden="true" />{data.title}</h2>
       <div className="enquiry-fields">
+        {data.text && <p className="enquiry-intro">{data.text}</p>}
         {field('name', 100, { autoComplete: 'name' }, true)}
         {field('email', 150, { type: 'email', autoComplete: 'email' }, true)}
         {field('phone', 16, { type: 'tel', autoComplete: 'tel', inputMode: 'tel' }, true)}
-        <select id="enquiry-service" aria-label={data.service_label} value={form.service} onChange={(e) => set('service', e.target.value)}>
-          <option value="">{data.service_label}</option>
-          {options.map((o) => <option key={o} value={o}>{o}</option>)}
-        </select>
+        <div>
+          <select id="enquiry-service" aria-label={data.service_label} required aria-invalid={!!errors.service} aria-describedby={errors.service ? 'enquiry-service-error' : undefined} value={form.service} onChange={(e) => set('service', e.target.value)}>
+            <option value="">{data.service_label}</option>
+            {options.map((o) => <option key={o} value={o}>{o}</option>)}
+          </select>
+          {errors.service && <p className="field-error" id="enquiry-service-error">{errors.service}</p>}
+        </div>
         {field('subject', 150)}
         {field('message', 2000, {}, true)}
         {/* Hidden from people; only bots fill it in. */}
@@ -158,17 +172,30 @@ function OfficeMap({ data, address }) {
     <section className="section">
       <div className="wrap">
         <h2 className="pricing-title"><Rich text={data.heading} /></h2>
+        {data.text && <p className="pricing-intro">{data.text}</p>}
         <div className="office-map">
-          <iframe title={data.heading} src={data.map_embed || `https://www.google.com/maps?q=${q}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+          <iframe title={data.map_title || data.heading} src={data.map_embed || `https://www.google.com/maps?q=${q}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
           <div className="map-card">
             <h3>{data.card_title}</h3>
             <p>{data.card_text}</p>
             {data.link_label && <a href={data.map_link || `https://www.google.com/maps/search/?api=1&query=${q}`} target="_blank" rel="noopener noreferrer">{data.link_label}</a>}
+            {data.directions_label && <a href={`https://www.google.com/maps/dir/?api=1&destination=${q}`} target="_blank" rel="noopener noreferrer">{data.directions_label}</a>}
           </div>
         </div>
       </div>
     </section>
   )
+}
+
+// Calls and emails go to the footer's phone number and address.
+function Talk({ data, footer }) {
+  const actions = (
+    <>
+      {footer.phone && data.call_label && <a className="cta cta-accent" href={`tel:${footer.phone.replace(/[^0-9+]/g, '')}`}>{data.call_label} {footer.phone}</a>}
+      {footer.email && data.email_label && <a className="cta cta-ghost" href={mailLink(footer)}>{data.email_label}</a>}
+    </>
+  )
+  return <Banner data={data} actions={actions} />
 }
 
 export default function Contact() {
@@ -183,10 +210,10 @@ export default function Contact() {
   if (error) return <main className="center"><p className="error" role="alert">{error}</p></main>
   if (!content) return <main className="center"><p role="status">Loading…</p></main>
 
-  const { hero, details, form, map, faq } = content
+  const { hero, details, form, map, faq, cta } = content
   return (
     <main className="home pricing-page contact-page">
-      {hero && <Hero data={hero} />}
+      {hero && <Hero data={hero} phone={footer?.phone} />}
       {(details || form) && (
         <section className="section">
           <div className={`wrap${details && form ? ' contact-grid' : ''}`}>
@@ -197,6 +224,7 @@ export default function Contact() {
       )}
       {map && footer && <OfficeMap data={map} address={footer.address} />}
       {faq && <Faq data={faq} />}
+      {cta && footer && <Talk data={cta} footer={footer} />}
     </main>
   )
 }
